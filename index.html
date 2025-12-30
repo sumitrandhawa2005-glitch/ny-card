@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy New Year ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: transparent;
+      color: #fff;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    section {
+      position: relative;
+      z-index: 1;
+
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      color: #333;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      max-width: 90%;
+      width: 420px;
+      animation: pop 0.8s ease;
+    }
+    h1, h2, h3 { color: #b30059; }
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 22px;
+      background: #b30059;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      display: inline-block;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+    .heart {
+      font-size: 40px;
+      animation: beat 1s infinite;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    
+  </style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+
+
+
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <div class="card">
+    <h1>🎆 Happy New Year 2026 🎆</h1>
+    <p>To the most special girl in my life ❤️</p>
+    <div class="heart">💖</div>
+    <a href="#page2" class="btn">Next ➜</a>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <div class="card">
+    <h2>How We Met 💕</h2>
+    <p>From the first moment we talked, everything felt normal.
+       But You slowly became my favorite person.I never knew k that a bit of flirty texts will turn out to be so special.
+    I am glad we had that convo.</p>
+    <a href="#page3" class="btn">Next ➜</a>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div class="card">
+    <h2>Our Memories 📸</h2>
+    <p>Every laugh, every conversation, every moment with you
+       made this year unforgettable.</p>
+    <a href="#page4" class="btn">Next ➜</a>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+  <div class="card">
+    <h2>Why I Like You ❤️</h2>
+    <p>Your smile, your care, your strength,
+       and the way you understand me means everything.
+    And there are sooo manyyyyy things to say like how u notice many small things about me, 
+    and honestly there is no one reason. but u will never know the real reason.
+    WHY? because even i don't know and i just know that I LIKE YOU
+    AND I LIKKEEEEEEEEE YOUUUUUUUUUU SOOOOOOOOO SOOOOOOOOOOOOO SOOOOOOOOO MUCHHHHHH</p>
+    <a href="#page5" class="btn">Next ➜</a>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="page5">
+  <div class="card">
+    <h2>My New Year Promises 🤞</h2>
+    <p>I promise to support you, respect you,
+       and stand by you in every situation.
+     I will always try to make your days better.
+    I will make u feel happier, wanted and the most special person in the world</p>
+    <a href="#page6" class="btn">Next ➜</a>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section id="page6">
+  <div class="card">
+    <h2>Forever Starts Here 💍</h2>
+    <p>Let’s make 2026 full of love, dreams,
+       and beautiful memories together.
+   </p>
+    <h3>I Like You ❤️</h3>
+    <a href="#page7" class="btn">One More Surprise ➜</a>
+  </div>
+</section>
+
+<!-- PAGE 7 : SURPRISE -->
+<section id="page7">
+  <div class="card">
+    <h1>🎁 Surprise! 🎁</h1>
+    <p>Tere naal saal shuru ni kita</br>
+    par khatam tere naal kr rea aa</br>
+    paave chir ni hoiya saanu dona nu katheya nu </br>
+    fir v sab tere naam kr rea aa</br>
+    Kuj rabab hii ese hunde ne </br>
+    kuj shaks hii ese hunde ne</br>
+    k bin kuj v kahe samjhe tera hogya aa</br>
+kyuki ehsaas hii ese hunde ne</br></br></br>
+  NOT WELL REVISED BUT OKAY
+    </p>
+    <div class="heart">💖💖💖</div>
+    <h2>Will you stay with me in every New Year to come? ❤️</h2>
+  </div>
+</section>
+
+<script>
+  
+
+  // FIREWORKS (Enhanced Animation)
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  class Particle {
+    constructor(x, y, color) {
+      this.x = x;
+      this.y = y;
+      this.radius = random(1.5, 3);
+      this.color = color;
+      this.velocity = {
+        x: random(-3, 3),
+        y: random(-3, 3)
+      };
+      this.life = 80;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+
+    update() {
+      this.x += this.velocity.x;
+      this.y += this.velocity.y;
+      this.life--;
+      this.draw();
+    }
+  }
+
+  let particles = [];
+
+  function createFirework() {
+    const x = random(100, canvas.width - 100);
+    const y = random(50, canvas.height / 2);
+    const color = `hsl(${random(0, 360)}, 100%, 60%)`;
+    for (let i = 0; i < 40; i++) {
+      particles.push(new Particle(x, y, color));
+    }
+  }
+
+  function animate() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => p.update());
+
+    if (Math.random() < 0.05) createFirework();
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
